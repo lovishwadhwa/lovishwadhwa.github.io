@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lovish Wadhwa — Software Engineer III (SWE - III) · Google</title>
+    <meta
+      name="description"
+      content="Interactive career timeline and resume of Lovish Wadhwa — Senior Full-Stack & Systems Software Engineer."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css?v=4" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a href="#top" class="brand">
+          <span class="brand-mark" aria-hidden="true">LW</span>
+          <span>Lovish Wadhwa</span>
+        </a>
+        <div class="topbar-actions">
+          <button type="button" class="btn" id="open-palette" title="Quick search and actions">
+            <span>Search</span>
+            <span class="kbd">⌘K</span>
+          </button>
+          <button type="button" class="btn" id="theme-toggle">Light</button>
+          <button type="button" class="btn btn-primary" id="print-btn">PDF</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="container">
+      <!-- Compact Hero -->
+      <section class="hero">
+        <div class="hero-main">
+          <div>
+            <h1 id="profile-name"></h1>
+            <p class="hero-headline" id="profile-headline"></p>
+            <p class="hero-tagline" id="profile-tagline"></p>
+            <div class="hero-meta" id="profile-meta"></div>
+          </div>
+          <div class="hero-side">
+            <div class="exp-tile">
+              <span class="exp-tile-value" id="profile-exp-years"></span>
+              <span class="exp-tile-label">Experience</span>
+            </div>
+            <div class="hero-cta">
+              <button type="button" class="btn btn-primary" id="hero-print-btn">Save PDF</button>
+              <button type="button" class="btn" id="copy-email-btn">Copy Email</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Primary Focus: Interactive Experience Explorer -->
+      <section class="section" id="experience">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Experience</h2>
+            <p class="section-sub">
+              Click a role or use <span class="kbd">↑</span> <span class="kbd">↓</span> keys to
+              explore. Click any tech badge to see where it was used.
+            </p>
+          </div>
+          <div class="segmented" role="group" aria-label="Display mode">
+            <button type="button" class="active" data-layout="interactive">Interactive</button>
+            <button type="button" data-layout="all">All Roles</button>
+          </div>
+        </div>
+
+        <div class="filter-banner" id="filter-banner">
+          <span id="filter-banner-text"></span>
+          <button type="button" class="btn btn-sm" id="clear-filters">Clear</button>
+        </div>
+
+        <!-- Master-Detail Interactive Layout -->
+        <div class="explorer" id="explorer">
+          <aside class="timeline-rail" id="timeline-rail" aria-label="Career timeline"></aside>
+          <div class="role-stage" id="role-stage" aria-live="polite"></div>
+        </div>
+
+        <!-- Linear All-Roles View (also used for Print/PDF) -->
+        <div class="all-roles-list" id="all-roles-list"></div>
+      </section>
+
+      <!-- Secondary: Compact Interactive Tech Stack Strip -->
+      <section class="section section-compact" id="skills">
+        <div class="section-header-inline">
+          <h2 class="section-title-sm">Tech Stack</h2>
+          <span class="section-hint">Click to filter timeline</span>
+        </div>
+        <div class="chip-list" id="skills-strip"></div>
+      </section>
+
+      <!-- Compact Education -->
+      <section class="section section-compact" id="education">
+        <div class="edu-bar" id="edu-card"></div>
+      </section>
+
+      <footer class="footer">
+        <span>Lovish Wadhwa</span>
+        <span>Tip: <span class="kbd">↑</span> <span class="kbd">↓</span> to navigate roles · <span class="kbd">⌘K</span> to search</span>
+      </footer>
+    </main>
+
+    <!-- Command Palette Modal -->
+    <div class="modal-backdrop" id="palette-backdrop" role="dialog" aria-modal="true" aria-label="Quick search">
+      <div class="palette">
+        <input
+          type="text"
+          class="palette-input"
+          id="palette-input"
+          placeholder="Jump to a company, filter by skill, or run an action..."
+          autocomplete="off"
+        />
+        <div class="palette-list" id="palette-list"></div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="./data.js?v=5"></script>
+    <script src="./app.js?v=5"></script>
+  </body>
+</html>
